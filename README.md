@@ -4,13 +4,17 @@
 
 [![Verify portfolio](https://github.com/Ashutosh-Error404/Ashutosh-Error404/actions/workflows/verify.yml/badge.svg)](https://github.com/Ashutosh-Error404/Ashutosh-Error404/actions/workflows/verify.yml)
 
-I study optimization, algorithms and probability. I’m interested in the gap between finding a plausible answer and proving that it works for every input.
+I study optimization, algorithms and probability. The projects below pair formal proofs in Lean 4 with computational checks in Python and MATLAB.
 
-## A three-vertex example
+## When the largest weight loses
 
-Suppose the weights are **5 — 9 — 5** and adjacent vertices cannot both be selected. Taking the heaviest vertex gives 9. Taking the two ends gives 10. The Lean proof tracks two optima for each suffix, depending on whether the previous vertex blocks the next choice.
+Which vertices on a path give the greatest total weight if you can’t pick two neighbors?
 
-[Read the Lean proof](https://github.com/Ashutosh-Error404/Ashutosh-Error404/blob/main/path-optimum/PathOpt.lean) · [Try the solver](https://github.com/Ashutosh-Error404/Ashutosh-Error404/tree/main/path-optimum) · [Inspect the Python oracle](https://github.com/Ashutosh-Error404/Ashutosh-Error404/blob/main/path-optimum/tests/compare.py)
+![Selecting the center gives 9. Selecting both endpoints gives 5 plus 5, or 10.](path-optimum/path-example.png)
+
+A greedy algorithm takes the 9 and blocks both neighbors. The two endpoints together score 10. The [Lean proof](https://github.com/Ashutosh-Error404/Ashutosh-Error404/blob/main/path-optimum/PathOpt.lean) handles every list of integer weights by tracking two cases for each remaining path. Its first vertex is either available or blocked by the previous choice.
+
+[Try the solver](https://github.com/Ashutosh-Error404/Ashutosh-Error404/tree/main/path-optimum) · [Inspect the Python oracle](https://github.com/Ashutosh-Error404/Ashutosh-Error404/blob/main/path-optimum/tests/compare.py)
 
 ## Selected work
 
