@@ -40,3 +40,12 @@ jobs:
         run: |
           octave-cli -qfH --eval "test_heat1d; run_study"
           python3 verify.py
+      - name: Formalize the cross-intersection bound and exhaust small ground sets
+        working-directory: intersecting-families
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+        run: |
+          lake exe cache get Mathlib.Data.Fintype.Powerset Mathlib.Data.Finset.BooleanAlgebra Mathlib.Data.Finset.Card || echo "Building required modules from source"
+          lake build
+          lake env lean Examples.lean
+          python3 enumerate_pairs.py
