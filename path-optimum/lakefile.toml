@@ -1,0 +1,10 @@
+name = "path-optimum"
+version = "1.0.0"
+defaultTargets = ["PathOpt", "pathopt"]
+
+[[lean_lib]]
+name = "PathOpt"
+
+[[lean_exe]]
+name = "pathopt"
+root = "Main"
